@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "commands": [
+    {
+      "name": "spec",
+      "phase": "DEFINE",
+      "required_skills": [
+        "using-agent-skills",
+        "spec-driven-development",
+        "source-driven-development"
+      ],
+      "required_artifacts": ["docs/features/SPEC.md"],
+      "gate_phase": "spec"
+    },
+    {
+      "name": "plan",
+      "phase": "PLAN",
+      "required_skills": [
+        "using-agent-skills",
+        "planning-and-task-breakdown",
+        "context-engineering"
+      ],
+      "required_artifacts": ["docs/features/PLAN.md", "docs/features/TASKS.md"],
+      "gate_phase": "plan"
+    },
+    {
+      "name": "build",
+      "phase": "BUILD",
+      "required_skills": [
+        "using-agent-skills",
+        "incremental-implementation",
+        "context-engineering"
+      ],
+      "required_artifacts": [
+        "docs/features/SPEC.md",
+        "docs/features/PLAN.md",
+        "docs/features/TASKS.md"
+      ],
+      "gate_phase": "build"
+    },
+    {
+      "name": "test",
+      "phase": "VERIFY",
+      "required_skills": ["using-agent-skills", "test-driven-development", "context-engineering"],
+      "required_artifacts": ["docs/features/VERIFY_REPORT.md"],
+      "gate_phase": "test"
+    },
+    {
+      "name": "review",
+      "phase": "REVIEW",
+      "required_skills": ["using-agent-skills", "code-review-and-quality", "context-engineering"],
+      "required_artifacts": ["docs/features/REVIEW_REPORT.md"],
+      "gate_phase": "review"
+    },
+    {
+      "name": "ship",
+      "phase": "SHIP",
+      "required_skills": [
+        "using-agent-skills",
+        "shipping-and-launch",
+        "code-review-and-quality",
+        "test-driven-development",
+        "context-engineering"
+      ],
+      "required_artifacts": ["docs/features/REVIEW_REPORT.md", "docs/features/ROLLBACK_PLAN.md"],
+      "gate_phase": "ship",
+      "required_personas": ["code-reviewer", "security-auditor", "test-engineer"]
+    }
+  ]
+}

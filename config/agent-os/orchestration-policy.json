@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "rule": "command-orchestrates",
+  "allowed": {
+    "fan_out_review_personas": ["code-reviewer", "security-auditor", "test-engineer"],
+    "lifecycle_sequence": ["spec", "plan", "build", "test", "review", "ship"]
+  },
+  "forbidden": [
+    "persona-orchestrates-persona",
+    "skip-decision-gates",
+    "assumption-based-implementation"
+  ]
+}

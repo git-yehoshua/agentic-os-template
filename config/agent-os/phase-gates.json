@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "phases": {
+    "spec": {
+      "mode": "advisory",
+      "required_resolved_decisions": []
+    },
+    "plan": {
+      "mode": "advisory",
+      "required_resolved_decisions": []
+    },
+    "build": {
+      "mode": "hard",
+      "required_resolved_decisions": [
+        "TODO_DECISION_001",
+        "TODO_DECISION_002",
+        "TODO_DECISION_003",
+        "TODO_DECISION_004",
+        "TODO_DECISION_005",
+        "TODO_DECISION_006",
+        "TODO_DECISION_007",
+        "TODO_DECISION_008",
+        "TODO_DECISION_009",
+        "TODO_DECISION_010",
+        "TODO_DECISION_012"
+      ]
+    },
+    "test": {
+      "mode": "hard",
+      "required_resolved_decisions": [
+        "TODO_DECISION_003",
+        "TODO_DECISION_004",
+        "TODO_DECISION_005",
+        "TODO_DECISION_006",
+        "TODO_DECISION_008",
+        "TODO_DECISION_009",
+        "TODO_DECISION_010",
+        "TODO_DECISION_011",
+        "TODO_DECISION_012"
+      ]
+    },
+    "review": {
+      "mode": "hard",
+      "required_resolved_decisions": [
+        "TODO_DECISION_003",
+        "TODO_DECISION_004",
+        "TODO_DECISION_005",
+        "TODO_DECISION_006",
+        "TODO_DECISION_007",
+        "TODO_DECISION_008",
+        "TODO_DECISION_009",
+        "TODO_DECISION_010",
+        "TODO_DECISION_011",
+        "TODO_DECISION_012"
+      ]
+    },
+    "ship": {
+      "mode": "hard",
+      "required_resolved_decisions": [
+        "TODO_DECISION_001",
+        "TODO_DECISION_002",
+        "TODO_DECISION_003",
+        "TODO_DECISION_004",
+        "TODO_DECISION_005",
+        "TODO_DECISION_006",
+        "TODO_DECISION_007",
+        "TODO_DECISION_008",
+        "TODO_DECISION_009",
+        "TODO_DECISION_010",
+        "TODO_DECISION_011",
+        "TODO_DECISION_012"
+      ]
+    }
+  }
+}

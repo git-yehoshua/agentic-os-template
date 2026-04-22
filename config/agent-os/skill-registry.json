@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "required_sections": [
+    "Overview",
+    "When to Use",
+    "Process",
+    "Common Rationalizations",
+    "Red Flags",
+    "Verification"
+  ],
+  "skills": [
+    {
+      "name": "using-agent-skills",
+      "description": "Meta-skill that enforces loading and applying registered skills before execution.",
+      "triggers": ["session-start", "lifecycle-start"],
+      "required_sections": [
+        "Overview",
+        "When to Use",
+        "Process",
+        "Common Rationalizations",
+        "Red Flags",
+        "Verification"
+      ],
+      "verification_requirements": ["checklist_present", "preflight_steps_present"],
+      "layer": "template-core"
+    },
+    {
+      "name": "spec-driven-development",
+      "description": "Define scope and acceptance criteria before implementation.",
+      "triggers": ["spec", "define"],
+      "required_sections": [
+        "Overview",
+        "When to Use",
+        "Process",
+        "Common Rationalizations",
+        "Red Flags",
+        "Verification"
+      ],
+      "verification_requirements": ["checklist_present", "artifact_linked"],
+      "layer": "template-core"
+    },
+    {
+      "name": "planning-and-task-breakdown",
+      "description": "Turn approved specs into ordered tasks with dependencies and decision gates.",
+      "triggers": ["plan", "task-breakdown"],
+      "required_sections": [
+        "Overview",
+        "When to Use",
+        "Process",
+        "Common Rationalizations",
+        "Red Flags",
+        "Verification"
+      ],
+      "verification_requirements": ["checklist_present", "task_matrix_present"],
+      "layer": "template-core"
+    },
+    {
+      "name": "incremental-implementation",
+      "description": "Deliver implementation in small validated increments.",
+      "triggers": ["build", "implement"],
+      "required_sections": [
+        "Overview",
+        "When to Use",
+        "Process",
+        "Common Rationalizations",
+        "Red Flags",
+        "Verification"
+      ],
+      "verification_requirements": ["checklist_present", "incremental_steps_present"],
+      "layer": "template-core"
+    },
+    {
+      "name": "test-driven-development",
+      "description": "Define verification-first behavior and test evidence requirements.",
+      "triggers": ["test", "verify"],
+      "required_sections": [
+        "Overview",
+        "When to Use",
+        "Process",
+        "Common Rationalizations",
+        "Red Flags",
+        "Verification"
+      ],
+      "verification_requirements": ["checklist_present", "test_evidence_present"],
+      "layer": "template-core"
+    },
+    {
+      "name": "code-review-and-quality",
+      "description": "Assess code quality, regressions, and maintainability risks before approval.",
+      "triggers": ["review", "code-review"],
+      "required_sections": [
+        "Overview",
+        "When to Use",
+        "Process",
+        "Common Rationalizations",
+        "Red Flags",
+        "Verification"
+      ],
+      "verification_requirements": ["checklist_present", "findings_structure_present"],
+      "layer": "template-core"
+    },
+    {
+      "name": "shipping-and-launch",
+      "description": "Coordinate release decision, rollback readiness, and launch safeguards.",
+      "triggers": ["ship", "launch"],
+      "required_sections": [
+        "Overview",
+        "When to Use",
+        "Process",
+        "Common Rationalizations",
+        "Red Flags",
+        "Verification"
+      ],
+      "verification_requirements": ["checklist_present", "rollback_present"],
+      "layer": "template-core"
+    },
+    {
+      "name": "context-engineering",
+      "description": "Maintain active/working/archive context boundaries without context bloat.",
+      "triggers": ["context-update", "checkpoint"],
+      "required_sections": [
+        "Overview",
+        "When to Use",
+        "Process",
+        "Common Rationalizations",
+        "Red Flags",
+        "Verification"
+      ],
+      "verification_requirements": ["checklist_present", "context_files_updated"],
+      "layer": "template-core"
+    },
+    {
+      "name": "source-driven-development",
+      "description": "Require source-backed decisions and explicit evidence for technical claims.",
+      "triggers": ["research", "integration", "standards-alignment"],
+      "required_sections": [
+        "Overview",
+        "When to Use",
+        "Process",
+        "Common Rationalizations",
+        "Red Flags",
+        "Verification"
+      ],
+      "verification_requirements": ["checklist_present", "source_evidence_present"],
+      "layer": "template-core"
+    }
+  ]
+}
