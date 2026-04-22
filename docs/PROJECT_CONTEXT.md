@@ -1,43 +1,20 @@
 # PROJECT_CONTEXT.md
 
-## Product Intent
+## Intent
 
-Build a production OCR chatbot with chat as the primary user interface.
+This repository is a reusable template host for agentic development workflows.
 
-## Current Outcome Target
+## Outcome Goal
 
-Phase 1 target is lifecycle-core readiness:
+Provide a decision-gated lifecycle and skill system that can be reused across many project types without preselecting architecture or stack.
 
-- enforceable context/governance,
-- formal skill runtime scaffolding,
-- lifecycle command specs and runbooks,
-- validation + CI enforcement,
-- runnable app shells without business logic.
+## Current Scope
 
-## Scope
-
-### In Scope (This Phase)
-
-- context and governance docs,
-- skill definitions and registry,
-- lifecycle command specs (`spec`, `plan`, `build`, `test`, `review`, `ship`),
-- orchestration policy and review personas,
-- validators and CI gates,
-- monorepo shells remain runnable.
-
-### Out of Scope (This Phase)
-
-- OCR provider implementation,
-- app-level API contracts,
-- finalized schema and integration payloads,
-- project business behavior in skills/workflows/apps.
-
-## Explicitly Unresolved
-
-- `TODO_DECISION_001` through `TODO_DECISION_012` remain unresolved unless explicitly marked resolved in `docs/DECISION_REGISTRY.md`.
+- in scope: governance docs, skills, lifecycle commands, validators, orchestration policy, CI checks for template integrity.
+- out of scope: concrete product implementation, app scaffolding, domain-specific runtime contracts.
 
 ## Layer Assignment
 
-- `template-core`: lifecycle runtime, validators, skill standards, command specs.
-- `domain-layer`: OCR chatbot architectural patterns.
-- `project-layer`: OCR-BOT feature behavior (deferred).
+- `template-core`: active and maintained in this repo.
+- `domain-layer`: created only after selecting a concrete domain.
+- `project-layer`: created only after requirements are approved.

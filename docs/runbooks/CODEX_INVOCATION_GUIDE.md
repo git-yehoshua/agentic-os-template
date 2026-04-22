@@ -6,12 +6,12 @@ Codex-compatible usage for lifecycle core.
 
 ## Usage
 
-- Define scope: `pnpm lifecycle:spec`
-- Break down work: `pnpm lifecycle:plan`
-- Implement only when gated: `pnpm lifecycle:build`
-- Verify: `pnpm lifecycle:test`
-- Review: `pnpm lifecycle:review`
-- Prepare release decision: `pnpm lifecycle:ship`
+- Define scope: `npm run lifecycle:spec`
+- Break down work: `npm run lifecycle:plan`
+- Implement only when gated: `npm run lifecycle:build`
+- Verify: `npm run lifecycle:test`
+- Review: `npm run lifecycle:review`
+- Prepare release decision: `npm run lifecycle:ship`
 
 ## Enforcement
 

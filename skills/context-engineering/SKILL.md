@@ -31,7 +31,7 @@ Maintain project memory as an engineering asset without bloating active executio
 
 ## Process
 
-1. Update current state, next steps, and known issues under `docs/projects/ocr-bot/context`.
+1. Update current state, next steps, and known issues under `docs/projects/<project-id>/context`.
 2. Move stale details into `docs/archive`.
 3. Keep only task-relevant context active.
 4. Preserve decisions, constraints, and unresolved blockers.

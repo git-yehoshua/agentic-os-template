@@ -6,38 +6,23 @@ on:
   pull_request:
 
 jobs:
-  quality:
+  template-integrity:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 10
-
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 24
-          cache: pnpm
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile=false
 
       - name: Validate Agent OS
-        run: pnpm validate:agent-os
+        run: npm run validate:agent-os
 
-      - name: Typecheck
-        run: pnpm typecheck
+      - name: Lifecycle Spec (Advisory)
+        run: npm run lifecycle:spec
 
-      - name: Lint
-        run: pnpm lint
-
-      - name: Test
-        run: pnpm test
-
-      - name: Format Check
-        run: pnpm format:check
+      - name: Lifecycle Plan (Advisory)
+        run: npm run lifecycle:plan
