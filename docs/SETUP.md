@@ -23,9 +23,14 @@ Setup is complete when:
 ## Command Entry Points
 
 - `npm run validate:agent-os`
+- `npm run check:template-core`
+- `npm run route:task -- --task "<task>" --phase <phase>`
 - `npm run lifecycle:spec`
 - `npm run lifecycle:plan`
 - `npm run lifecycle:build`
 - `npm run lifecycle:test`
 - `npm run lifecycle:review`
 - `npm run lifecycle:ship`
+- `npm run ship:github:dry-run`
+- `npm run ship:github`
+- `npm run github:protect-main`

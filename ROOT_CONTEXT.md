@@ -58,6 +58,9 @@ Authoritative machine-readable gate rules are maintained in `config/agent-os/pha
 - This template does not pre-select architecture, runtime, or package manager strategy for downstream projects.
 - Lifecycle core is command-driven and standards-aligned with repo-owned implementation.
 - Agent targets for lifecycle command specs are Codex and Claude.
+- Incubating workflow patterns are non-authoritative until promoted by resolved decision IDs.
+- Template-core governance maintenance may be validated without resolving downstream product decisions.
+- Deterministic task routing must run before execution when task shape or allowed operations are unclear.
 
 ## Open Decisions / Do Not Assume
 
@@ -78,6 +81,8 @@ Authoritative machine-readable gate rules are maintained in `config/agent-os/pha
 
 - Do not infer missing requirements.
 - Keep unresolved items explicitly unresolved until a human decision is recorded.
+- Keep candidate workflow patterns in the incubating workflow registry until promotion is approved.
+- Use the task router to choose active skills, context files, and permitted operations before acting.
 - Update `Known Decisions` first when decisions are approved.
 - Synchronize decision changes to `docs/DECISION_REGISTRY.md` and phase gates.
 - If implementation depends on unresolved decisions, stop and mark the dependency.

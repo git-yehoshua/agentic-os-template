@@ -1,0 +1,60 @@
+{
+  "valid": [
+    {
+      "name": "clear-code",
+      "task": "Add retry logic to the worker module",
+      "phase": "build",
+      "expect_shape": "code"
+    },
+    {
+      "name": "clear-docs",
+      "task": "Document the release runbook",
+      "phase": "plan",
+      "expect_shape": "docs"
+    },
+    {
+      "name": "clear-validation",
+      "task": "Run validation checks",
+      "phase": "verify",
+      "expect_shape": "validation"
+    },
+    {
+      "name": "clear-research",
+      "task": "Investigate context loading strategies",
+      "phase": "define",
+      "expect_shape": "research"
+    },
+    {
+      "name": "clear-release",
+      "task": "Create GitHub release",
+      "phase": "ship-maintain",
+      "expect_shape": "release"
+    },
+    {
+      "name": "ambiguous-pr-review-resolved-by-artifact",
+      "task": "Review this PR code",
+      "phase": "verify",
+      "expect_shape": "validation"
+    }
+  ],
+  "invalid": [
+    {
+      "name": "unknown-task",
+      "task": "Make it better",
+      "phase": "plan",
+      "expect_error_code": "ROUTE_UNCLASSIFIED"
+    },
+    {
+      "name": "invalid-phase",
+      "task": "Review this PR",
+      "phase": "banana",
+      "expect_error_code": "ROUTE_PHASE_INVALID"
+    },
+    {
+      "name": "release-blocked-in-build",
+      "task": "Create GitHub release",
+      "phase": "build",
+      "expect_error_code": "ROUTE_OPERATION_BLOCKED"
+    }
+  ]
+}

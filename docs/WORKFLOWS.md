@@ -1,17 +1,5 @@
 # WORKFLOWS.md
 
-## Workflow Topology (Product)
-
-Product workflow packages remain:
-
-- `router`
-- `summarization`
-- `extraction`
-- `ticket-creation`
-- `deploy`
-
-These are orchestration stubs in this phase.
-
 ## Lifecycle Workflow (Engineering OS)
 
 Execution lifecycle is:
@@ -24,6 +12,17 @@ Execution lifecycle is:
 - `SHIP` (`ship`)
 
 Lifecycle behavior is defined in `docs/runbooks/OPERATING_LIFECYCLE.md` and machine rules in `config/agent-os/*.json`.
+
+This lifecycle is authoritative for template-core governance.
+
+## Incubating Workflow Patterns
+
+Candidate workflow patterns are allowed as design seeds, but they are not product architecture until promoted by resolved decision IDs.
+
+The durable registry is `docs/workflows/INCUBATING_WORKFLOWS.md`.
+
+Agents may explore incubating workflows during `DEFINE` and `PLAN`.
+Agents must not implement incubating workflows as product behavior during `BUILD`, `VERIFY`, `REVIEW`, or `SHIP` unless the relevant decision gates are resolved.
 
 ## Orchestration Rules
 

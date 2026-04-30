@@ -1,16 +1,23 @@
 {
   "name": "agentic-os-template",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "scripts": {
     "validate:agent-os": "node ./scripts/validate-agent-os.mjs",
+    "test:validation": "node ./scripts/test-agent-os-validation.mjs",
+    "test:routing": "node ./scripts/test-task-router.mjs",
     "lifecycle:spec": "node ./scripts/lifecycle/run-phase.mjs spec",
     "lifecycle:plan": "node ./scripts/lifecycle/run-phase.mjs plan",
     "lifecycle:build": "node ./scripts/lifecycle/run-phase.mjs build",
     "lifecycle:test": "node ./scripts/lifecycle/run-phase.mjs test",
     "lifecycle:review": "node ./scripts/lifecycle/run-phase.mjs review",
     "lifecycle:ship": "node ./scripts/lifecycle/run-phase.mjs ship",
-    "check": "node ./scripts/validate-agent-os.mjs && node ./scripts/lifecycle/run-phase.mjs spec && node ./scripts/lifecycle/run-phase.mjs plan"
+    "route:task": "node ./scripts/route-task.mjs",
+    "ship:github:dry-run": "node ./scripts/github/ship-release.mjs --dry-run",
+    "ship:github": "node ./scripts/github/ship-release.mjs",
+    "github:protect-main": "node ./scripts/github/protect-main.mjs",
+    "check:template-core": "node ./scripts/validate-agent-os.mjs && node ./scripts/test-agent-os-validation.mjs && node ./scripts/test-task-router.mjs && node ./scripts/lifecycle/run-phase.mjs spec && node ./scripts/lifecycle/run-phase.mjs plan",
+    "check": "npm run check:template-core"
   }
 }

@@ -35,7 +35,8 @@ Coordinate final release decision with explicit risk, review, and rollback artif
 2. Gather persona outputs (`code-reviewer`, `security-auditor`, `test-engineer`).
 3. Merge findings into one go/no-go recommendation.
 4. Confirm rollback plan completeness.
-5. Record release decision in `REVIEW_REPORT.md` and `ROLLBACK_PLAN.md`.
+5. Record release decision in `REVIEW_REPORT.md`, `ROLLBACK_PLAN.md`, and `SHIP_DECISION.md`.
+6. For GitHub release shipping, bump `package.json`, push `main`, wait for `ci-passed`, run `ship:github:dry-run`, then run `ship:github`.
 
 ## Common Rationalizations
 
@@ -47,6 +48,7 @@ Coordinate final release decision with explicit risk, review, and rollback artif
 - Missing one or more persona reports.
 - Rollback steps undefined.
 - Unresolved ship-gate decisions ignored.
+- Releasing without a package version bump or successful `ci-passed` job.
 
 ## Verification
 
@@ -54,3 +56,4 @@ Coordinate final release decision with explicit risk, review, and rollback artif
 - [ ] Three persona outputs were collected.
 - [ ] Merged go/no-go decision is documented.
 - [ ] Rollback plan exists and is actionable.
+- [ ] GitHub release readiness dry run passed before release creation.
