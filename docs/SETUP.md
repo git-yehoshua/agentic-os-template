@@ -4,6 +4,10 @@
 
 Read `/ROOT_CONTEXT.md` before any command, file change, or implementation work.
 
+Normal users provide intent in natural language. Agents use the repo commands as
+internal operating tools, CI runs validation automatically, and maintainers may
+run commands directly for template maintenance or release operations.
+
 ## Setup Complete Definition
 
 Setup is complete when:
@@ -21,6 +25,9 @@ Setup is complete when:
 4. Run advisory lifecycle checks: `npm run lifecycle:spec`, `npm run lifecycle:plan`.
 
 ## Command Entry Points
+
+These commands are not required manual steps for routine feature requests. They
+are entry points for agents, CI, and maintainers.
 
 - `npm run validate:agent-os`
 - `npm run check:template-core`
