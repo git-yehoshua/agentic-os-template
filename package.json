@@ -14,6 +14,7 @@
     "lifecycle:review": "node ./scripts/lifecycle/run-phase.mjs review",
     "lifecycle:ship": "node ./scripts/lifecycle/run-phase.mjs ship",
     "route:task": "node ./scripts/route-task.mjs",
+    "context:audit": "node ./scripts/context-audit.mjs",
     "ship:github:dry-run": "node ./scripts/github/ship-release.mjs --dry-run",
     "ship:github": "node ./scripts/github/ship-release.mjs",
     "github:protect-main": "node ./scripts/github/protect-main.mjs",

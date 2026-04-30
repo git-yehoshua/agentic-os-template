@@ -3,7 +3,10 @@
 ## Purpose
 
 Task routing is deterministic preflight infrastructure.
-It classifies task shape, applies lifecycle phase gates, resolves skills and context files, and emits a compact agent context before work begins.
+It classifies task shape, applies lifecycle phase gates, resolves skills and
+task-specific context files, and emits a compact agent context before work
+begins. `/ROOT_CONTEXT.md` remains the mandatory baseline and is not repeated
+as route-specific context.
 
 ## Command
 
@@ -35,6 +38,7 @@ Shapes are:
 
 - `code`
 - `docs`
+- `ticket`
 - `validation`
 - `research`
 - `release`

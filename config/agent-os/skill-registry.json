@@ -55,6 +55,21 @@
       "layer": "template-core"
     },
     {
+      "name": "ticket-writer",
+      "description": "Draft implementation-ready Markdown tickets from rough ideas, bugs, feature requests, support issues, specs, plans, meeting notes, conversations, or messy existing tickets.",
+      "triggers": ["ticket", "issue", "bug-report", "feature-request", "support-ticket"],
+      "required_sections": [
+        "Overview",
+        "When to Use",
+        "Process",
+        "Common Rationalizations",
+        "Red Flags",
+        "Verification"
+      ],
+      "verification_requirements": ["checklist_present", "ticket_template_present"],
+      "layer": "template-core"
+    },
+    {
       "name": "incremental-implementation",
       "description": "Deliver implementation in small validated increments.",
       "triggers": ["build", "implement"],

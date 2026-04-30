@@ -7,6 +7,7 @@ Architecture-agnostic template for agentic software development.
 - root governance with strict no-assumption policy,
 - lifecycle core (`spec -> plan -> build -> test -> review -> ship`),
 - reusable skill runtime with verification checklists,
+- product-agnostic UI/UX design principles,
 - registry-driven decision gates and orchestration policy,
 - deterministic task routing and context loading preflight,
 - incubating workflow registry for non-authoritative workflow seeds,

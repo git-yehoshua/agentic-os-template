@@ -16,7 +16,8 @@ If information is missing, stop and mark the dependency with the correct decisio
 3. Run `npm run route:task -- --task "<task>" --phase <phase>` when task shape, context, or allowed operations are not already fixed by a lifecycle command.
 4. Confirm lifecycle phase and required artifacts.
 5. Check decision gates for the phase.
-6. Proceed only if gates pass or task is explicitly allowed before gate resolution.
+6. Surface phase, active skills, relevant context, gate/blocker status, and ticket or next artifact before mutation.
+7. Proceed only if gates pass or task is explicitly allowed before gate resolution.
 
 ## Missing-Information Protocol
 
@@ -36,6 +37,7 @@ If information is missing, stop and mark the dependency with the correct decisio
 - Incubating workflow patterns may guide discovery, but they are not implementation authority until promoted.
 - GitHub releases require a package version bump, a clean `main`, passing `ci-passed`, and non-placeholder `SHIP_DECISION.md` notes.
 - Task routing failures and blocked operations are hard stops before execution.
+- After non-trivial implementation and verification, close with an explicit ship/readiness decision.
 
 ## Change Control
 

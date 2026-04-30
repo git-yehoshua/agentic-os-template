@@ -17,6 +17,7 @@ Each skill requires frontmatter metadata plus mandatory sections:
 - `using-agent-skills`
 - `spec-driven-development`
 - `planning-and-task-breakdown`
+- `ticket-writer`
 - `incremental-implementation`
 - `test-driven-development`
 - `code-review-and-quality`

@@ -25,10 +25,40 @@
       "expect_shape": "research"
     },
     {
+      "name": "clear-context-window-optimization",
+      "task": "optimize token usage and context window usage",
+      "phase": "plan",
+      "expect_shape": "research"
+    },
+    {
       "name": "clear-release",
       "task": "Create GitHub release",
       "phase": "ship-maintain",
       "expect_shape": "release"
+    },
+    {
+      "name": "clear-ticket-bug",
+      "task": "write an implementation ticket for the login bug",
+      "phase": "plan",
+      "expect_shape": "ticket"
+    },
+    {
+      "name": "clear-ticket-feature",
+      "task": "make a ticket for this feature request",
+      "phase": "plan",
+      "expect_shape": "ticket"
+    },
+    {
+      "name": "clear-ticket-issue",
+      "task": "make an issue for this support escalation",
+      "phase": "plan",
+      "expect_shape": "ticket"
+    },
+    {
+      "name": "clear-ticket-log-bug",
+      "task": "log this bug",
+      "phase": "plan",
+      "expect_shape": "ticket"
     },
     {
       "name": "ambiguous-pr-review-resolved-by-artifact",

@@ -22,6 +22,8 @@ layer: template-core
 ## Overview
 
 Maintain project memory as an engineering asset without bloating active execution context.
+Active context should stay limited to root context, route-selected context files,
+active skill docs, and the current lifecycle artifact.
 
 ## When to Use
 
@@ -35,6 +37,8 @@ Maintain project memory as an engineering asset without bloating active executio
 2. Move stale details into `docs/archive`.
 3. Keep only task-relevant context active.
 4. Preserve decisions, constraints, and unresolved blockers.
+5. Do not read archive by default; load archived notes only when the task needs historical rationale.
+6. Put raw session residue, logs, and scratch notes in ignored local context paths instead of tracked archive.
 
 ## Common Rationalizations
 
@@ -46,6 +50,8 @@ Maintain project memory as an engineering asset without bloating active executio
 - Missing checkpoint updates after major changes.
 - Repeatedly reloading stale details as active context.
 - Decision rationale lost across sessions.
+- Archive files treated as default pre-read material.
+- Raw chat/session dumps committed as durable context.
 
 ## Verification
 
@@ -53,3 +59,4 @@ Maintain project memory as an engineering asset without bloating active executio
 - [ ] Next steps are concrete and prioritized.
 - [ ] Known issues list is current.
 - [ ] Stale detail moved to archive when appropriate.
+- [ ] Archive was not loaded unless historical rationale was needed.

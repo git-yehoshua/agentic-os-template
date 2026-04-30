@@ -57,7 +57,6 @@
         "context-engineering"
       ],
       "context_files": [
-        "ROOT_CONTEXT.md",
         "docs/context/TEMPLATE_CORE.md",
         "docs/context/TASK_ROUTING.md"
       ],
@@ -94,7 +93,6 @@
         "context-engineering"
       ],
       "context_files": [
-        "ROOT_CONTEXT.md",
         "docs/context/TEMPLATE_CORE.md",
         "docs/context/TASK_ROUTING.md"
       ],
@@ -119,6 +117,40 @@
         { "term": "readme", "ops": ["write_docs"] }
       ]
     },
+    "ticket": {
+      "description": "Ticket, issue, bug report, feature request, support ticket, and task write-up drafting.",
+      "skills": [
+        "using-agent-skills",
+        "planning-and-task-breakdown",
+        "ticket-writer",
+        "context-engineering"
+      ],
+      "context_files": [
+        "docs/context/TEMPLATE_CORE.md",
+        "docs/context/TASK_ROUTING.md"
+      ],
+      "default_ops": ["read_docs", "write_docs", "update_context"],
+      "include_keywords": [
+        { "term": "ticket", "weight": 8 },
+        { "term": "issue", "weight": 7 },
+        { "term": "bug report", "weight": 8 },
+        { "term": "feature request", "weight": 8 },
+        { "term": "support ticket", "weight": 8 },
+        { "term": "write up", "weight": 6 },
+        { "term": "log this bug", "weight": 8 },
+        { "term": "log a bug", "weight": 8 },
+        { "term": "turn notes into tickets", "weight": 8 },
+        { "term": "draft a feature request", "weight": 8 }
+      ],
+      "exclude_keywords": [],
+      "output_artifacts": [
+        { "term": "ticket", "ops": ["write_docs"] },
+        { "term": "issue", "ops": ["write_docs"] },
+        { "term": "bug report", "ops": ["write_docs"] },
+        { "term": "feature request", "ops": ["write_docs"] },
+        { "term": "support ticket", "ops": ["write_docs"] }
+      ]
+    },
     "validation": {
       "description": "Tests, checks, audits, reviews, and validation evidence.",
       "skills": [
@@ -128,7 +160,6 @@
         "context-engineering"
       ],
       "context_files": [
-        "ROOT_CONTEXT.md",
         "docs/context/TEMPLATE_CORE.md",
         "docs/context/VALIDATION.md"
       ],
@@ -157,7 +188,6 @@
       "description": "Investigation, comparison, spikes, benchmarks, and evidence gathering.",
       "skills": ["using-agent-skills", "source-driven-development", "context-engineering"],
       "context_files": [
-        "ROOT_CONTEXT.md",
         "docs/context/TEMPLATE_CORE.md",
         "docs/context/RESEARCH.md"
       ],
@@ -165,6 +195,14 @@
       "include_keywords": [
         { "term": "research", "weight": 5 },
         { "term": "investigate", "weight": 5 },
+        { "term": "context window", "weight": 5 },
+        { "term": "context hygiene", "weight": 5 },
+        { "term": "context optimization", "weight": 5 },
+        { "term": "context loading", "weight": 4 },
+        { "term": "token usage", "weight": 5 },
+        { "term": "token budget", "weight": 5 },
+        { "term": "compact", "weight": 3 },
+        { "term": "checkpoint", "weight": 3 },
         { "term": "compare", "weight": 4 },
         { "term": "benchmark", "weight": 4 },
         { "term": "spike", "weight": 4 },
@@ -190,7 +228,6 @@
         "context-engineering"
       ],
       "context_files": [
-        "ROOT_CONTEXT.md",
         "docs/context/TEMPLATE_CORE.md",
         "docs/context/RELEASE.md",
         "docs/runbooks/GITHUB_RELEASE_SHIPPING.md"
