@@ -22,6 +22,33 @@
 - Ship requires persona outputs from code reviewer, security auditor, and test engineer.
 - Ship writes `docs/features/SHIP_DECISION.md` with merged go/no-go + rollback block output.
 
+## GitHub Release Shipping
+
+GitHub releases are created from `main` only after CI passes.
+
+Step zero for every release:
+
+1. Bump `package.json` version.
+2. Commit and push the version and release artifact updates.
+3. Wait for the `ci-passed` GitHub Actions job to pass on `main`.
+4. Run `npm run ship:github:dry-run`.
+5. Run `npm run ship:github`.
+
+Detailed release rules are in `docs/runbooks/GITHUB_RELEASE_SHIPPING.md`.
+
+## Template-Core Maintenance Track
+
+Template-core governance maintenance is validated with template integrity checks, not downstream product gates.
+Use `npm run check:template-core` for lifecycle, registry, skill, and incubating-workflow validation.
+
+This track may update docs, validators, skills, command contracts, and governance policy.
+It must not implement product behavior or promote incubating workflows without resolved decision IDs.
+
+## Incubating Workflow Use
+
+Incubating workflows may inform `DEFINE` and `PLAN`.
+They are not implementation authority for `BUILD`, `VERIFY`, `REVIEW`, or `SHIP` until promoted.
+
 ## Anti-Rationalization Rule
 
 If a gate fails, do not bypass it with assumptions.

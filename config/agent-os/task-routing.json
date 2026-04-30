@@ -1,0 +1,218 @@
+{
+  "version": 1,
+  "markdown_word_budget": 180,
+  "allowed_formats": ["json", "markdown", "both"],
+  "allowed_operations": [
+    "read_docs",
+    "write_docs",
+    "write_code",
+    "run_checks",
+    "review",
+    "create_release",
+    "update_context"
+  ],
+  "failure_codes": {
+    "ROUTE_TASK_MISSING": "Task text is required before routing",
+    "ROUTE_FORMAT_INVALID": "Output format must be json, markdown, or both",
+    "ROUTE_PHASE_INVALID": "Lifecycle phase is required and must be known",
+    "ROUTE_UNCLASSIFIED": "Task did not match any routing shape",
+    "ROUTE_AMBIGUOUS": "Task matched multiple shapes and could not be resolved by output artifact",
+    "ROUTE_SKILL_MISSING": "A route references a skill that is not registered",
+    "ROUTE_CONTEXT_MISSING": "A route references a context file that is missing or invalid",
+    "ROUTE_OPERATION_BLOCKED": "Requested operation is not permitted in the lifecycle phase",
+    "ROUTE_CONTEXT_BUDGET_EXCEEDED": "Markdown context exceeds the configured token budget",
+    "ROUTE_CONFIG_INVALID": "Task routing configuration is invalid"
+  },
+  "phases": {
+    "define": {
+      "permitted_ops": ["read_docs", "write_docs", "update_context"]
+    },
+    "plan": {
+      "permitted_ops": ["read_docs", "write_docs", "run_checks", "update_context"]
+    },
+    "build": {
+      "permitted_ops": ["read_docs", "write_docs", "write_code", "run_checks", "update_context"]
+    },
+    "verify": {
+      "permitted_ops": ["read_docs", "write_docs", "run_checks", "review", "update_context"]
+    },
+    "ship-maintain": {
+      "permitted_ops": [
+        "read_docs",
+        "write_docs",
+        "run_checks",
+        "review",
+        "create_release",
+        "update_context"
+      ]
+    }
+  },
+  "shapes": {
+    "code": {
+      "description": "Source, script, module, logic, and refactor work.",
+      "skills": [
+        "using-agent-skills",
+        "incremental-implementation",
+        "test-driven-development",
+        "context-engineering"
+      ],
+      "context_files": [
+        "ROOT_CONTEXT.md",
+        "docs/context/TEMPLATE_CORE.md",
+        "docs/context/TASK_ROUTING.md"
+      ],
+      "default_ops": ["read_docs", "write_code", "run_checks", "update_context"],
+      "include_keywords": [
+        { "term": "implement", "weight": 4 },
+        { "term": "refactor", "weight": 4 },
+        { "term": "patch", "weight": 4 },
+        { "term": "code", "weight": 4 },
+        { "term": "fix", "weight": 3 },
+        { "term": "add", "weight": 3 },
+        { "term": "script", "weight": 3 },
+        { "term": "module", "weight": 3 },
+        { "term": "function", "weight": 3 },
+        { "term": "logic", "weight": 3 },
+        { "term": "bug", "weight": 3 },
+        { "term": "src", "weight": 3 },
+        { "term": "pr", "weight": 1 }
+      ],
+      "exclude_keywords": [],
+      "output_artifacts": [
+        { "term": "code change", "ops": ["write_code"] },
+        { "term": "patch", "ops": ["write_code"] },
+        { "term": "script", "ops": ["write_code"] },
+        { "term": "module", "ops": ["write_code"] }
+      ]
+    },
+    "docs": {
+      "description": "Markdown, runbooks, specs, plans, ADRs, and decision documentation.",
+      "skills": [
+        "using-agent-skills",
+        "spec-driven-development",
+        "planning-and-task-breakdown",
+        "context-engineering"
+      ],
+      "context_files": [
+        "ROOT_CONTEXT.md",
+        "docs/context/TEMPLATE_CORE.md",
+        "docs/context/TASK_ROUTING.md"
+      ],
+      "default_ops": ["read_docs", "write_docs", "update_context"],
+      "include_keywords": [
+        { "term": "document", "weight": 5 },
+        { "term": "runbook", "weight": 5 },
+        { "term": "adr", "weight": 5 },
+        { "term": "decision doc", "weight": 5 },
+        { "term": "docs", "weight": 4 },
+        { "term": "markdown", "weight": 4 },
+        { "term": "readme", "weight": 4 },
+        { "term": "spec", "weight": 4 },
+        { "term": "plan", "weight": 3 }
+      ],
+      "exclude_keywords": [],
+      "output_artifacts": [
+        { "term": "doc", "ops": ["write_docs"] },
+        { "term": "runbook", "ops": ["write_docs"] },
+        { "term": "adr", "ops": ["write_docs"] },
+        { "term": "spec", "ops": ["write_docs"] },
+        { "term": "readme", "ops": ["write_docs"] }
+      ]
+    },
+    "validation": {
+      "description": "Tests, checks, audits, reviews, and validation evidence.",
+      "skills": [
+        "using-agent-skills",
+        "test-driven-development",
+        "code-review-and-quality",
+        "context-engineering"
+      ],
+      "context_files": [
+        "ROOT_CONTEXT.md",
+        "docs/context/TEMPLATE_CORE.md",
+        "docs/context/VALIDATION.md"
+      ],
+      "default_ops": ["read_docs", "run_checks", "review", "write_docs", "update_context"],
+      "include_keywords": [
+        { "term": "validate", "weight": 5 },
+        { "term": "review", "weight": 4 },
+        { "term": "test", "weight": 4 },
+        { "term": "verify", "weight": 4 },
+        { "term": "lint", "weight": 4 },
+        { "term": "audit", "weight": 4 },
+        { "term": "quality", "weight": 4 },
+        { "term": "check", "weight": 3 },
+        { "term": "report", "weight": 3 },
+        { "term": "pr", "weight": 1 }
+      ],
+      "exclude_keywords": [],
+      "output_artifacts": [
+        { "term": "review", "ops": ["review", "write_docs"] },
+        { "term": "report", "ops": ["write_docs"] },
+        { "term": "audit", "ops": ["review", "write_docs"] },
+        { "term": "test result", "ops": ["run_checks", "write_docs"] }
+      ]
+    },
+    "research": {
+      "description": "Investigation, comparison, spikes, benchmarks, and evidence gathering.",
+      "skills": ["using-agent-skills", "source-driven-development", "context-engineering"],
+      "context_files": [
+        "ROOT_CONTEXT.md",
+        "docs/context/TEMPLATE_CORE.md",
+        "docs/context/RESEARCH.md"
+      ],
+      "default_ops": ["read_docs", "write_docs", "update_context"],
+      "include_keywords": [
+        { "term": "research", "weight": 5 },
+        { "term": "investigate", "weight": 5 },
+        { "term": "compare", "weight": 4 },
+        { "term": "benchmark", "weight": 4 },
+        { "term": "spike", "weight": 4 },
+        { "term": "evaluate", "weight": 4 },
+        { "term": "explore", "weight": 3 },
+        { "term": "find", "weight": 2 }
+      ],
+      "exclude_keywords": [],
+      "output_artifacts": [
+        { "term": "research notes", "ops": ["write_docs"] },
+        { "term": "findings", "ops": ["write_docs"] },
+        { "term": "comparison", "ops": ["write_docs"] },
+        { "term": "benchmark", "ops": ["write_docs"] }
+      ]
+    },
+    "release": {
+      "description": "Versioning, release notes, tags, deploy, publish, and GitHub releases.",
+      "skills": [
+        "using-agent-skills",
+        "shipping-and-launch",
+        "test-driven-development",
+        "code-review-and-quality",
+        "context-engineering"
+      ],
+      "context_files": [
+        "ROOT_CONTEXT.md",
+        "docs/context/TEMPLATE_CORE.md",
+        "docs/context/RELEASE.md",
+        "docs/runbooks/GITHUB_RELEASE_SHIPPING.md"
+      ],
+      "default_ops": ["read_docs", "write_docs", "run_checks", "create_release", "update_context"],
+      "include_keywords": [
+        { "term": "github release", "weight": 6 },
+        { "term": "release", "weight": 5 },
+        { "term": "ship", "weight": 4 },
+        { "term": "tag", "weight": 4 },
+        { "term": "publish", "weight": 4 },
+        { "term": "deploy", "weight": 4 },
+        { "term": "changelog", "weight": 4 },
+        { "term": "version", "weight": 3 }
+      ],
+      "exclude_keywords": [],
+      "output_artifacts": [
+        { "term": "release", "ops": ["create_release"] },
+        { "term": "tag", "ops": ["create_release"] },
+        { "term": "changelog", "ops": ["write_docs"] },
+        { "term": "ship decision", "ops": ["write_docs", "create_release"] }
+      ]
+    }
+  }
+}

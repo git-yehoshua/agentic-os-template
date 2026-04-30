@@ -30,6 +30,8 @@ Each skill requires frontmatter metadata plus mandatory sections:
 - Skills own capability guidance; lifecycle commands orchestrate execution order.
 - Skills must include explicit verification checklists.
 - Missing contract details must reference decision IDs.
+- Deterministic task routes may activate registered skills before lifecycle execution.
+- Missing skills are hard failures; skill creation remains deferred until repeated real gaps justify it.
 
 ## Contract Status
 

@@ -11,6 +11,7 @@ Provide a decision-gated lifecycle and skill system that can be reused across ma
 ## Current Scope
 
 - in scope: governance docs, skills, lifecycle commands, validators, orchestration policy, CI checks for template integrity.
+- in scope: incubating workflow registries that preserve candidate ideas without making them authoritative.
 - out of scope: concrete product implementation, app scaffolding, domain-specific runtime contracts.
 
 ## Layer Assignment

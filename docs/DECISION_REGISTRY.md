@@ -7,6 +7,11 @@ Tracks unresolved and resolved decision IDs used by lifecycle gates.
 - `unresolved`: no approved decision recorded.
 - `resolved`: approved and synchronized with `/ROOT_CONTEXT.md`.
 
+## Governance Notes
+
+- Incubating workflow patterns are non-authoritative until promoted by resolved decision IDs.
+- Template-core governance maintenance is validated through `npm run check:template-core` without resolving downstream product decisions.
+
 ## Decision Index
 
 | Decision ID       | Status     | Area          | Blocks Build | Blocks Verify | Blocks Review | Blocks Ship | Description |

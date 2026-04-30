@@ -18,11 +18,19 @@ jobs:
         with:
           node-version: 24
 
-      - name: Validate Agent OS
-        run: npm run validate:agent-os
+      - name: Template-Core Governance Check
+        run: npm run check:template-core
 
-      - name: Lifecycle Spec (Advisory)
-        run: npm run lifecycle:spec
+  ci-passed:
+    runs-on: ubuntu-latest
+    needs: [template-integrity]
+    if: always()
 
-      - name: Lifecycle Plan (Advisory)
-        run: npm run lifecycle:plan
+    steps:
+      - name: Require all CI jobs
+        run: |
+          if [ "${{ needs.template-integrity.result }}" != "success" ]; then
+            echo "template-integrity did not pass"
+            exit 1
+          fi
+          echo "All required CI jobs passed."
